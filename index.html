@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>GoShop 商品頁 Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f3f4f6; }
+    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <!-- NAV -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="#" class="flex items-center space-x-2">
+        <div class="h-8 w-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+          G
+        </div>
+        <span class="text-lg font-semibold tracking-tight text-slate-900">
+          GoShop
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#product" class="text-slate-600 hover:text-slate-900">商品</a>
+        <a href="#details" class="text-slate-600 hover:text-slate-900">商品特色</a>
+        <a href="#faq" class="text-slate-600 hover:text-slate-900">常見問題</a>
+        <a href="#contact" class="text-slate-600 hover:text-slate-900">聯絡我們</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="cart-open-btn"
+                class="relative inline-flex items-center rounded-full border border-slate-200 bg-white text-xs sm:text-sm px-3 py-1.5 hover:bg-slate-50">
+          <span class="material-symbols-outlined text-base mr-1 hidden">shopping_cart</span>
+          購物車
+          <span id="cart-count-badge"
+                class="ml-2 inline-flex items-center justify-center rounded-full bg-indigo-600 text-white text-[10px] font-semibold px-1.5 min-w-[18px]">
+            0
+          </span>
+        </button>
+        <a href="#checkout"
+           class="hidden sm:inline-flex items-center rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 shadow-sm hover:bg-slate-800 transition">
+          前往結帳
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="pb-24">
+    <!-- 商品主區 -->
+    <section id="product" class="pt-10 sm:pt-16 lg:pt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- 圖片區 -->
+        <div>
+          <div class="relative rounded-3xl overflow-hidden bg-slate-100 aspect-[4/3] shadow-sm">
+            <img id="main-image"
+                 src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="商品主圖"
+                 class="w-full h-full object-cover transition duration-300" />
+            <div class="absolute left-4 top-4">
+              <div class="inline-flex items-center rounded-full bg-red-500 text-white text-xs font-semibold px-3 py-1 shadow-md">
+                限時 35% OFF
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-3">
+            <button type="button"
+                    class="thumb-btn relative rounded-2xl overflow-hidden border-2 border-indigo-500 ring-2 ring-indigo-200 focus:outline-none aspect-[4/3] w-1/4">
+              <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=400"
+                   data-large="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=800"
+                   alt="縮圖 1"
+                   class="w-full h-full object-cover" />
+            </button>
+            <button type="button"
+                    class="thumb-btn relative rounded-2xl overflow-hidden border-2 border-transparent hover:border-indigo-300 focus:outline-none aspect-[4/3] w-1/4">
+              <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&crop=center"
+                   data-large="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=900&h=900&crop=center"
+                   alt="縮圖 2"
+                   class="w-full h-full object-cover" />
+            </button>
+            <button type="button"
+                    class="thumb-btn relative rounded-2xl overflow-hidden border-2 border-transparent hover:border-indigo-300 focus:outline-none aspect-[4/3] w-1/4">
+              <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=500&h=700&crop=center"
+                   data-large="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1400&crop=center"
+                   alt="縮圖 3"
+                   class="w-full h-full object-cover" />
+            </button>
+            <button type="button"
+                    class="thumb-btn relative rounded-2xl overflow-hidden border-2 border-transparent hover:border-indigo-300 focus:outline-none aspect-[4/3] w-1/4">
+              <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&crop=center"
+                   data-large="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1250&crop=center"
+                   alt="縮圖 4"
+                   class="w-full h-full object-cover" />
+            </button>
+          </div>
+        </div>
+
+        <!-- 資訊 + 購物操作 -->
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900">
+              極簡舒適日常球鞋
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-xl">
+              適合通勤、旅行與日常穿搭的百搭球鞋，以透氣輕量材質打造，讓你每一步都舒適有型。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-baseline space-x-2">
+              <span id="price-current" class="text-2xl sm:text-3xl font-semibold text-slate-900" data-price="2590">
+                NT$ 2,590
+              </span>
+              <span class="text-sm sm:text-base line-through text-slate-400">
+                NT$ 3,990
+              </span>
+            </div>
+            <div class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium px-3 py-1">
+              省下 NT$ 1,400
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <div class="flex items-center space-x-1 text-amber-500">
+              <span>★★★★★</span>
+              <span class="text-slate-500 text-xs">(4.8 / 5．1,284 則評價)</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1">
+                全天候舒適避震鞋墊
+              </span>
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1">
+                透氣網布不悶熱
+              </span>
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1">
+                都會百搭極簡款
+              </span>
+            </div>
+          </div>
+
+          <!-- 規格 -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-slate-900">顏色</span>
+                <span id="selected-color-label" class="text-xs text-slate-500">
+                  已選：霧灰白
+                </span>
+              </div>
+              <div class="flex gap-2">
+                <button type="button"
+                        class="spec-btn-color active flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-slate-900 bg-slate-900 text-white text-xs sm:text-sm font-medium px-3 py-2 transition">
+                  <span class="h-3 w-3 rounded-full bg-slate-200 border border-white"></span>
+                  <span>霧灰白</span>
+                </button>
+                <button type="button"
+                        class="spec-btn-color flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 px-3 py-2 hover:border-slate-400 transition">
+                  <span class="h-3 w-3 rounded-full bg-slate-800 border border-white"></span>
+                  <span>夜幕黑</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-medium text-slate-900">尺寸</span>
+                <span id="selected-size-label" class="text-xs text-slate-500">
+                  已選：26
+                </span>
+              </div>
+              <div class="flex gap-2">
+                <button type="button"
+                        class="spec-btn-size active flex-1 inline-flex items-center justify-center rounded-full border border-slate-900 bg-slate-900 text-white text-xs sm:text-sm font-medium px-3 py-2 transition">
+                  26
+                </button>
+                <button type="button"
+                        class="spec-btn-size flex-1 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 px-3 py-2 hover:border-slate-400 transition">
+                  27
+                </button>
+                <button type="button"
+                        class="spec-btn-size flex-1 inline-flex items-center justify-center rounded-full border border-slate-200 bg-white text-xs sm:text-sm font-medium text-slate-700 px-3 py-2 hover:border-slate-400 transition">
+                  28
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 數量 + 按鈕 -->
+          <div id="order" class="space-y-4 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-slate-900">數量</span>
+              <div class="inline-flex items-center rounded-full border border-slate-200 bg-white">
+                <button type="button" id="qty-minus"
+                        class="h-9 w-9 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-l-full">
+                  −
+                </button>
+                <span id="qty-value" class="w-10 text-center text-sm font-medium text-slate-900 select-none">
+                  1
+                </span>
+                <button type="button" id="qty-plus"
+                        class="h-9 w-9 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-r-full">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <button type="button" id="add-to-cart-btn"
+                      class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-indigo-600 text-white text-sm sm:text-base font-semibold px-6 py-3 shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition">
+                加入購物車
+              </button>
+              <button type="button" id="buy-now-btn"
+                      class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 text-white text-sm sm:text-base font-semibold px-6 py-3 shadow-md hover:bg-slate-800 transition">
+                立即結帳
+              </button>
+            </div>
+            <p class="text-xs text-slate-500">
+              台灣本島滿 NT$1,000 免運．支持 7 天鑑賞期．此 Demo 僅模擬前端流程，不會真的扣款
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下方詳情 -->
+    <section id="details" class="mt-16 sm:mt-20 bg-white border-y border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-3 gap-10 lg:gap-16">
+        <div class="space-y-4">
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+            商品特色
+          </h2>
+          <ul class="space-y-2 text-sm sm:text-base text-slate-600">
+            <li>・三層結構避震鞋底，有效分散腳步壓力，長時間站立也不易疲勞。</li>
+            <li>・高透氣編織鞋面，提升空氣流通，夏天穿著也不悶熱。</li>
+            <li>・簡約線條搭配低調配色，輕鬆搭配牛仔褲、休閒褲或短褲。</li>
+            <li>・鞋墊可拆洗設計，維持鞋內乾爽與衛生。</li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+            規格表
+          </h2>
+          <dl class="text-sm sm:text-base text-slate-600 space-y-2">
+            <div class="flex justify-between">
+              <dt class="text-slate-500">材質</dt>
+              <dd>透氣織物 + 橡膠大底</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">鞋重</dt>
+              <dd>約 280g（單腳 / 26 號）</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">產地</dt>
+              <dd>台灣設計．越南製造</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">適用場景</dt>
+              <dd>通勤、休閒、輕運動</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-slate-500">保固</dt>
+              <dd>非人為損壞 6 個月</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+            運送與退換貨
+          </h2>
+          <ul class="space-y-2 text-sm sm:text-base text-slate-600">
+            <li>・台灣本島滿 NT$1,000 免運，未滿收運費 NT$80。</li>
+            <li>・商品於 1–2 個工作天內出貨，超商取貨約 2–3 天送達。</li>
+            <li>・享有 7 天鑑賞期，僅限全新未下水、未剪標狀態。</li>
+            <li>・尺寸不合可申請一次免費換貨（限同款商品）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mt-12 sm:mt-16 lg:mt-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 mb-4">
+          常見問題 FAQ
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-6">
+          若有其他疑問，歡迎透過下方聯絡方式與我們聯繫。
+        </p>
+
+        <div class="space-y-3">
+          <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <button type="button"
+                    class="faq-toggle w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 text-left">
+              <span class="text-sm sm:text-base font-medium text-slate-900">
+                Q1：這雙鞋的尺寸建議怎麼選？
+              </span>
+              <span class="ml-4 text-slate-400 text-xl leading-none">+</span>
+            </button>
+            <div class="faq-content px-4 sm:px-5 pb-4 text-sm text-slate-600 hidden">
+              建議依平常穿著的球鞋尺寸選擇；若習慣穿較厚襪子或腳板偏寬，可拿大半號會較舒適。
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <button type="button"
+                    class="faq-toggle w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 text-left">
+              <span class="text-sm sm:text-base font-medium text-slate-900">
+                Q2：可以機洗嗎？
+              </span>
+              <span class="ml-4 text-slate-400 text-xl leading-none">+</span>
+            </button>
+            <div class="faq-content px-4 sm:px-5 pb-4 text-sm text-slate-600 hidden">
+              不建議機洗，建議以軟毛刷沾取中性清潔劑輕刷，再以清水沖洗並陰乾即可。
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <button type="button"
+                    class="faq-toggle w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 text-left">
+              <span class="text-sm sm:text-base font-medium text-slate-900">
+                Q3：如果鞋子穿起來不合腳，可以退貨嗎？
+              </span>
+              <span class="ml-4 text-slate-400 text-xl leading-none">+</span>
+            </button>
+            <div class="faq-content px-4 sm:px-5 pb-4 text-sm text-slate-600 hidden">
+              商品享有 7 天鑑賞期，維持全新未下水、未剪標與完整包裝即可申請退貨，我們會協助您後續流程。
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <button type="button"
+                    class="faq-toggle w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 text-left">
+              <span class="text-sm sm:text-base font-medium text-slate-900">
+                Q4：可以在哪裡試穿實體商品？
+              </span>
+              <span class="ml-4 text-slate-400 text-xl leading-none">+</span>
+            </button>
+            <div class="faq-content px-4 sm:px-5 pb-4 text-sm text-slate-600 hidden">
+              目前為線上販售為主，部分款式不定期於快閃店展出，最新資訊可追蹤我們的社群平台。
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl bg-white overflow-hidden">
+            <button type="button"
+                    class="faq-toggle w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-4 text-left">
+              <span class="text-sm sm:text-base font-medium text-slate-900">
+                Q5：運送時間大概多久？有急件服務嗎？
+              </span>
+              <span class="ml-4 text-slate-400 text-xl leading-none">+</span>
+            </button>
+            <div class="faq-content px-4 sm:px-5 pb-4 text-sm text-slate-600 hidden">
+              一般訂單於 1–2 個工作天內出貨，配送需 1–3 天不等，目前暫不提供急件服務，敬請見諒。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結帳區塊（假結帳頁） -->
+    <section id="checkout" class="mt-16 sm:mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl sm:text-2xl font-semibold text-slate-900 mb-4">
+          結帳
+        </h2>
+        <p class="text-sm text-slate-600 mb-6">
+          此區塊為前端 Demo，用來展示從商品頁加入購物車後的結帳流程，不會真的送出訂單或扣款。
+        </p>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- 訂單摘要 -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="border border-slate-200 bg-white rounded-2xl p-4 sm:p-5">
+              <h3 class="text-sm font-semibold text-slate-900 mb-3">
+                購物車內容
+              </h3>
+              <div id="checkout-cart-empty" class="text-sm text-slate-500">
+                購物車目前是空的，請先回上方商品區加入商品。
+              </div>
+              <div id="checkout-cart-list" class="space-y-3 hidden"></div>
+
+              <div class="mt-4 border-t border-slate-100 pt-3 flex items-center justify-between text-sm">
+                <span class="text-slate-600">小計</span>
+                <span id="checkout-subtotal" class="font-semibold text-slate-900">NT$ 0</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-600">運費（滿 NT$1000 免運）</span>
+                <span id="checkout-shipping" class="font-semibold text-slate-900">NT$ 0</span>
+              </div>
+              <div class="flex items-center justify-between text-base mt-2">
+                <span class="font-semibold text-slate-900">訂單總計</span>
+                <span id="checkout-total" class="font-semibold text-indigo-600">NT$ 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 收件 & 付款（假表單） -->
+          <div class="space-y-4 border border-slate-200 bg-white rounded-2xl p-4 sm:p-5">
+            <h3 class="text-sm font-semibold text-slate-900">
+              收件與付款資訊（Demo）
+            </h3>
+            <div class="space-y-2 text-xs text-slate-500">
+              <p>此區塊僅示意，不會真的傳送資料。</p>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs text-slate-600">收件人名稱</label>
+              <input type="text" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="王小明（Demo）" />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs text-slate-600">聯絡電話</label>
+              <input type="text" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="0912-345-678" />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs text-slate-600">送貨地點</label>
+              <select class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option>台灣本島</option>
+                <option>離島地區</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-xs text-slate-600">付款方式</label>
+              <select class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option>信用卡（示意）</option>
+                <option>貨到付款（示意）</option>
+                <option>電子支付（示意）</option>
+              </select>
+            </div>
+            <button type="button" id="fake-pay-btn"
+                    class="w-full inline-flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold px-4 py-2.5 hover:bg-indigo-700 transition">
+              送出訂單（Demo）
+            </button>
+            <p id="fake-pay-message" class="text-xs text-emerald-600 hidden">
+              已模擬送出訂單！這只是一個前端展示，沒有真的下單或付款。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="mt-16 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row gap-6 md:gap-0 md:items-center md:justify-between">
+      <div class="space-y-2 text-sm">
+        <p class="font-semibold text-slate-900">聯絡我們</p>
+        <p class="text-slate-600">客服信箱：support@goshop-demo.com</p>
+        <p class="text-slate-600">服務時間：週一至週五 10:00–18:00（國定假日除外）</p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <p class="font-semibold text-slate-900">追蹤我們</p>
+        <div class="flex gap-3 text-slate-600">
+          <a href="javascript:void(0)" class="hover:text-slate-900 text-xs sm:text-sm">Instagram</a>
+          <a href="javascript:void(0)" class="hover:text-slate-900 text-xs sm:text-sm">Facebook</a>
+          <a href="javascript:void(0)" class="hover:text-slate-900 text-xs sm:text-sm">LINE 官方帳號</a>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 md:text-right">
+        © 2026 GoShop Demo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 購物車側邊欄 -->
+  <div id="cart-drawer"
+       class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-40 flex flex-col">
+    <div class="flex items-center justify-between px-4 sm:px-5 py-4 border-b border-slate-100">
+      <h3 class="text-sm font-semibold text-slate-900">購物車</h3>
+      <button id="cart-close-btn" class="text-slate-400 hover:text-slate-700 text-xl leading-none">×</button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
+      <div id="cart-empty" class="text-sm text-slate-500">
+        購物車目前是空的，先去逛逛商品吧！
+      </div>
+      <div id="cart-list" class="space-y-3 hidden"></div>
+    </div>
+    <div class="border-t border-slate-100 p-4 sm:p-5 space-y-2">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-600">小計</span>
+        <span id="cart-subtotal" class="font-semibold text-slate-900">NT$ 0</span>
+      </div>
+      <button id="go-checkout-from-cart"
+              class="w-full inline-flex items-center justify-center rounded-full bg-indigo-600 text-white text-sm font-semibold px-4 py-2.5 hover:bg-indigo-700 transition">
+        前往結帳
+      </button>
+    </div>
+  </div>
+  <div id="cart-backdrop"
+       class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 z-30"></div>
+
+  <!-- JS -->
+  <script>
+    // 切換主圖
+    const mainImage = document.getElementById('main-image');
+    const thumbButtons = document.querySelectorAll('.thumb-btn');
+
+    thumbButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        const largeSrc = img.getAttribute('data-large');
+
+        mainImage.src = largeSrc || img.src;
+
+        thumbButtons.forEach(b => {
+          b.classList.remove('border-indigo-500', 'ring-2', 'ring-indigo-200');
+          b.classList.add('border-transparent');
+        });
+        btn.classList.remove('border-transparent');
+        btn.classList.add('border-indigo-500', 'ring-2', 'ring-indigo-200');
+      });
+    });
+
+    // 規格選擇
+    const colorButtons = document.querySelectorAll('.spec-btn-color');
+    const sizeButtons = document.querySelectorAll('.spec-btn-size');
+    const selectedColorLabel = document.getElementById('selected-color-label');
+    const selectedSizeLabel = document.getElementById('selected-size-label');
+
+    function activateSpec(buttons, clicked, labelEl, prefix) {
+      buttons.forEach(btn => {
+        btn.classList.remove('active', 'border-slate-900', 'bg-slate-900', 'text-white');
+        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+      });
+      clicked.classList.add('active', 'border-slate-900', 'bg-slate-900', 'text-white');
+      clicked.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+
+      if (labelEl) {
+        const text = clicked.innerText.trim();
+        labelEl.textContent = prefix + text;
+      }
+    }
+
+    colorButtons.forEach(btn => {
+      btn.addEventListener('click', () => activateSpec(colorButtons, btn, selectedColorLabel, '已選：'));
+    });
+    sizeButtons.forEach(btn => {
+      btn.addEventListener('click', () => activateSpec(sizeButtons, btn, selectedSizeLabel, '已選：'));
+
+    });
+
+    // 數量
+    const qtyMinus = document.getElementById('qty-minus');
+    const qtyPlus = document.getElementById('qty-plus');
+    const qtyValue = document.getElementById('qty-value');
+    let qty = 1;
+    function renderQty() { qtyValue.textContent = qty; }
+    qtyMinus.addEventListener('click', () => { if (qty > 1) { qty--; renderQty(); } });
+    qtyPlus.addEventListener('click', () => { qty++; renderQty(); });
+
+    // FAQ
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const parent = toggle.parentElement;
+        const content = parent.querySelector('.faq-content');
+        const icon = toggle.querySelector('span:last-child');
+        const isOpen = !content.classList.contains('hidden');
+        if (isOpen) {
+          content.classList.add('hidden');
+          icon.textContent = '+';
+        } else {
+          content.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // 簡單購物車（單一商品）
+    const priceEl = document.getElementById('price-current');
+    const unitPrice = Number(priceEl.dataset.price || '2590');
+
+    const cart = {
+      items: [], // {id, name, color, size, qty, price}
+    };
+
+    function getSelectedColor() {
+      const active = document.querySelector('.spec-btn-color.active');
+      return active ? active.innerText.trim() : '未選擇';
+    }
+    function getSelectedSize() {
+      const active = document.querySelector('.spec-btn-size.active');
+      return active ? active.innerText.trim() : '未選擇';
+    }
+
+    function addToCart(quantity, goCheckout = false) {
+      const color = getSelectedColor();
+      const size = getSelectedSize();
+      const id = `shoes-${color}-${size}`;
+      const name = '極簡舒適日常球鞋';
+
+      const existing = cart.items.find(i => i.id === id);
+      if (existing) {
+        existing.qty += quantity;
+      } else {
+        cart.items.push({
+          id, name, color, size, qty: quantity, price: unitPrice
+        });
+      }
+      updateCartUI();
+      if (goCheckout) {
+        openCart(false);
+        scrollToCheckout();
+      } else {
+        openCart(true);
+      }
+    }
+
+    function formatCurrency(n) {
+      return 'NT$ ' + n.toLocaleString('zh-TW');
+    }
+
+    // 購物車 UI
+    const cartCountBadge = document.getElementById('cart-count-badge');
+    const cartEmpty = document.getElementById('cart-empty');
+    const cartList = document.getElementById('cart-list');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+
+    const checkoutCartEmpty = document.getElementById('checkout-cart-empty');
+    const checkoutCartList = document.getElementById('checkout-cart-list');
+    const checkoutSubtotal = document.getElementById('checkout-subtotal');
+    const checkoutShipping = document.getElementById('checkout-shipping');
+    const checkoutTotal = document.getElementById('checkout-total');
+
+    function calcCartTotals() {
+      const subtotal = cart.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal >= 1000 || subtotal === 0 ? 0 : 80;
+      const total = subtotal + shipping;
+      return { subtotal, shipping, total };
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.items.reduce((sum, item) => sum + item.qty, 0);
+      cartCountBadge.textContent = totalQty;
+
+      if (cart.items.length === 0) {
+        cartEmpty.classList.remove('hidden');
+        cartList.classList.add('hidden');
+        cartList.innerHTML = '';
+      } else {
+        cartEmpty.classList.add('hidden');
+        cartList.classList.remove('hidden');
+        cartList.innerHTML = '';
+        cart.items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-start justify-between gap-3 text-sm';
+          row.innerHTML = `
+            <div>
+              <p class="font-medium text-slate-900">${item.name}</p>
+              <p class="text-xs text-slate-500 mt-0.5">顏色：${item.color}．尺寸：${item.size}</p>
+              <p class="text-xs text-slate-500 mt-0.5">單價：${formatCurrency(item.price)}</p>
+              <div class="mt-1 inline-flex items-center rounded-full border border-slate-200 bg-white">
+                <button data-id="${item.id}" data-action="minus"
+                        class="h-7 w-7 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-l-full text-xs">−</button>
+                <span class="w-9 text-center text-xs font-medium text-slate-900 select-none">${item.qty}</span>
+                <button data-id="${item.id}" data-action="plus"
+                        class="h-7 w-7 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-r-full text-xs">+</button>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <button data-id="${item.id}" data-action="remove"
+                      class="text-xs text-slate-400 hover:text-red-500">移除</button>
+              <p class="text-sm font-semibold text-slate-900">${formatCurrency(item.price * item.qty)}</p>
+            </div>
+          `;
+          cartList.appendChild(row);
+        });
+
+        cartList.querySelectorAll('button[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+            const item = cart.items.find(i => i.id === id);
+            if (!item) return;
+            if (action === 'plus') {
+              item.qty++;
+            } else if (action === 'minus') {
+              if (item.qty > 1) item.qty--;
+            } else if (action === 'remove') {
+              cart.items = cart.items.filter(i => i.id !== id);
+            }
+            updateCartUI();
+          });
+        });
+      }
+
+      const { subtotal } = calcCartTotals();
+      cartSubtotal.textContent = formatCurrency(subtotal);
+
+      // 結帳區塊同步
+      if (cart.items.length === 0) {
+        checkoutCartEmpty.classList.remove('hidden');
+        checkoutCartList.classList.add('hidden');
+        checkoutCartList.innerHTML = '';
+      } else {
+        checkoutCartEmpty.classList.add('hidden');
+        checkoutCartList.classList.remove('hidden');
+        checkoutCartList.innerHTML = '';
+        cart.items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-start justify-between gap-3 text-sm';
+          row.innerHTML = `
+            <div>
+              <p class="font-medium text-slate-900">${item.name}</p>
+              <p class="text-xs text-slate-500 mt-0.5">顏色：${item.color}．尺寸：${item.size}</p>
+              <p class="text-xs text-slate-500 mt-0.5">數量：${item.qty}</p>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">${formatCurrency(item.price * item.qty)}</p>
+          `;
+          checkoutCartList.appendChild(row);
+        });
+      }
+      const { subtotal: s, shipping, total } = calcCartTotals();
+      checkoutSubtotal.textContent = formatCurrency(s);
+      checkoutShipping.textContent = formatCurrency(shipping);
+      checkoutTotal.textContent = formatCurrency(total);
+    }
+
+    // 開關購物車側欄
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartOpenBtn = document.getElementById('cart-open-btn');
+    const cartCloseBtn = document.getElementById('cart-close-btn');
+    const goCheckoutFromCart = document.getElementById('go-checkout-from-cart');
+
+    function openCart(withBackdrop = true) {
+      cartDrawer.classList.remove('translate-x-full');
+      if (withBackdrop) {
+        cartBackdrop.classList.remove('pointer-events-none');
+        cartBackdrop.classList.add('opacity-100');
+      } else {
+        cartBackdrop.classList.add('pointer-events-none');
+        cartBackdrop.classList.remove('opacity-100');
+      }
+    }
+    function closeCart() {
+      cartDrawer.classList.add('translate-x-full');
+      cartBackdrop.classList.add('pointer-events-none');
+      cartBackdrop.classList.remove('opacity-100');
+    }
+
+    cartOpenBtn.addEventListener('click', () => openCart(true));
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    function scrollToCheckout() {
+      const section = document.getElementById('checkout');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    goCheckoutFromCart.addEventListener('click', () => {
+      closeCart();
+      scrollToCheckout();
+    });
+
+    // 按鈕：加入購物車／立即結帳
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    const buyNowBtn = document.getElementById('buy-now-btn');
+
+    addToCartBtn.addEventListener('click', () => {
+      addToCart(qty, false);
+    });
+
+    buyNowBtn.addEventListener('click', () => {
+      addToCart(qty, true);
+    });
+
+    // 假付款
+    const fakePayBtn = document.getElementById('fake-pay-btn');
+    const fakePayMessage = document.getElementById('fake-pay-message');
+    fakePayBtn.addEventListener('click', () => {
+      fakePayMessage.classList.remove('hidden');
+    });
+
+    // 初始化
+    updateCartUI();
+  </script>
+</body>
+</html>
